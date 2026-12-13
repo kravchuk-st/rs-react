@@ -16,6 +16,16 @@ interface SavedLocation {
   error?: string;
 }
 
+interface SearchRequest {
+  city: string;
+  units: Units;
+}
+
+interface CityListProps {
+  cities: GeocodingResult[];
+  onSelect: (city: GeocodingResult) => void;
+}
+
 interface WeatherData {
   temperatureC: number;
   feelsLikeC: number;
@@ -35,4 +45,12 @@ interface GeocodingResult {
   admin1?: string;
 }
 
-export type { Units, Status, SavedLocation, WeatherData, GeocodingResult };
+export type {
+  Units,
+  Status,
+  SavedLocation,
+  WeatherData,
+  GeocodingResult,
+  SearchRequest,
+  CityListProps,
+};
