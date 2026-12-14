@@ -1,0 +1,42 @@
+.section {
+  margin-top: 32px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  list-style: none;
+  max-width: 600px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #f3f6fa;
+
+  &__name {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  &__time {
+    color: #5b6472;
+    font-size: 13px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}

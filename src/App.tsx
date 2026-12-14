@@ -1,20 +1,54 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { CityList } from './components/CityList';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTrigger } from './components/ErrorTrigger';
+import { SavedLocations } from './components/SavedLocations';
+import { SearchBar } from './components/SearchBar';
+import { StatusMessage } from './components/StatusMessage';
+import { WeatherResult } from './components/WeatherResult';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+
 export function App() {
+  const search = useWeatherSearch();
+  const { cities, selectedCity, weather, units } = search;
+  const { locations, dispatch } = useSavedLocations();
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+
+      <ErrorBoundary>
+        <SearchBar onSearch={search.handleSearch} />
+
+        <StatusMessage
+          status={search.searchStatus}
+          loadingText="Searching for cities..."
+          error={search.searchError}
+          emptyText={cities.length === 0 ? 'No cities found. Try another search.' : undefined}
+        />
+
+        <CityList cities={cities} onSelect={search.selectCity} />
+
+        <StatusMessage
+          status={search.weatherStatus}
+          loadingText="Loading weather..."
+          error={search.weatherError}
+        />
+
+        {weather && selectedCity && (
+          <WeatherResult
+            city={selectedCity}
+            weather={weather}
+            units={units}
+            locations={locations}
+            dispatch={dispatch}
+          />
+        )}
+
+        <SavedLocations locations={locations} dispatch={dispatch} />
+
+        <ErrorTrigger />
+      </ErrorBoundary>
     </main>
   );
 }
