@@ -1,0 +1,11 @@
+.form {
+  margin-top: 15px;
+
+  label {
+    margin-right: 5px;
+
+    &:not(:first-child) {
+      margin-left: 10px;
+    }
+  }
+}
