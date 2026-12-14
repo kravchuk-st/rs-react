@@ -198,3 +198,102 @@ Completed:
 - Implement and test the Error Boundary.
 - Add component, hook, reducer, and service tests.
 - Complete responsive styling and verify the required test coverage.
+
+---
+
+## Session 3 — Saved locations, persistence, Error Boundary and tests
+
+**Date:** 2026-12-14
+
+> The code in this session was written with the help of an AI assistant (Claude) at my request, on top of
+> the architecture decisions from Sessions 1–2. I tested the resulting application manually.
+
+### 1. Starting point
+
+The city search flow (`SearchBar`, `CityList`, `WeatherCard`, `useWeatherSearch`), both API services and
+their tests were already in place. The reducer, `useLocalStorage`, the saved locations list and the Error
+Boundary were still missing.
+
+### 2. What was implemented
+
+- **Reducer** (`src/reducers/savedLocationsReducer.ts`): pure reducer with the actions `added`, `removed`,
+  `refetch_started`, `refetch_succeeded` and `refetch_failed`. Duplicate ids are ignored and unknown ids are
+  a no-op. `restoreLocations` turns an interrupted `loading` status into `idle` after a reload.
+- **`useLocalStorage`** (`src/hooks/useLocalStorage.ts`): generic hook with lazy reading, an optional type
+  guard, and safe fallbacks for corrupted JSON and unavailable or full storage.
+- **`useSavedLocations`** (`src/hooks/useSavedLocations.ts`): connects `useReducer` with `useLocalStorage`.
+  Stored data is validated before it becomes the reducer's initial state.
+- **`useRefetchWeather`** (`src/hooks/useRefetchWeather.ts`): per-location refetch driven by `useEffect`
+  with `AbortController` cleanup.
+- **`SavedLocations`**: list of saved cities with Refetch and Remove buttons and per-item loading and error
+  states.
+- **`WeatherResult`**: weather card with a "Save location" button, disabled once the city is saved.
+- **`ErrorBoundary`** (class component) with a fallback UI and a "Try again" button, and **`ErrorTrigger`**,
+  a test button that throws during render. The caught error is logged with `console.error`.
+- Small refactors: weather helpers moved to `src/utils/weather.ts`, a `StatusMessage` component, and a
+  `createSavedLocation` helper.
+
+### 3. Decisions
+
+#### Decision 9: Refetch runs in `useEffect` inside each list item
+
+Each saved location owns a refetch counter. Clicking "Refetch" increments it, and the effect depends on it.
+A counter of `0` means "nothing requested yet", so no request is sent on mount and the cached weather is
+shown. The effect creates an `AbortController`, and its cleanup aborts the request. This prevents state
+updates after a location is removed or the component unmounts, and prevents duplicate requests in React
+StrictMode. The button is disabled while the status is `loading`.
+
+#### Decision 10: Validate and sanitize data from localStorage
+
+localStorage can contain anything (old versions, manual edits, corrupted JSON). Stored data is checked with
+a type guard before use, and an invalid value falls back to an empty list instead of crashing the app. A
+location saved with status `loading` is restored as `idle`, because the request that was in flight when the
+page closed will never finish.
+
+#### Decision 11: Where the Error Boundary is placed
+
+The boundary wraps the search, results and saved locations, but not the page heading. If a child component
+crashes during render, the rest of the page stays visible and the user gets a clear message and a "Try
+again" button instead of a blank screen. The search state and the saved locations live in `App`, above the
+boundary, so they are not lost when the boundary resets.
+
+The test button throws during render on purpose: an error boundary only catches errors from rendering,
+lifecycle methods and constructors of its children, not errors thrown inside event handlers.
+
+#### Decision 12: Testing approach for this session
+
+- Component tests check what the user sees and does (text, roles, buttons), not internal state.
+- `SavedLocations` is tested together with the real reducer, so tests verify the visible result of a
+  refetch, not only the dispatched actions.
+- The reducer, `useLocalStorage` and `useSavedLocations` are tested separately for state transitions,
+  storage fallbacks and validation.
+- Effect behavior is tested explicitly: abort on removal and unmount, no late state updates, and a single
+  request per click in StrictMode.
+- All network calls are mocked, and no real requests are made.
+
+#### Decision 13: Keep functions small
+
+The project's Oxlint configuration limits the length of a function. Instead of disabling the rule, the code
+was split into small units: `useRefetchWeather`, `StatusMessage`, `WeatherResult` and
+`createSavedLocation`. Tests are grouped into smaller `describe` blocks for the same reason.
+
+### 4. Verification
+
+- `pnpm lint` — 0 warnings, 0 errors.
+- `pnpm format` and `tsc --noEmit` — clean.
+- `pnpm build` — passed.
+- `pnpm coverage` — 155 tests passing; coverage about 98.5% statements, 97.5% branches, 100% functions and
+  99.5% lines (requirement: at least 80% statements and 50% for the rest).
+- Manual check: search, select a city, save, reload the page, refetch, remove, and trigger the test error
+  followed by "Try again".
+
+### 5. Concepts used
+
+- Error Boundaries (`getDerivedStateFromError`, `componentDidCatch`) and why they must be class components.
+- Cleaning up effects with `AbortController` and the double effect run in React StrictMode.
+- Type guards for validating untrusted data from `localStorage`.
+- Testing hooks with `renderHook` and effects with controlled (deferred) promises.
+
+### 6. Next steps
+
+- Final check of the whole repository and the Pull Request description.
