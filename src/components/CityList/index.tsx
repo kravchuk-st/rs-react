@@ -1,13 +1,14 @@
 import type { CityListProps } from '../../types';
+import styles from './style.module.scss';
 
 export function CityList({ cities, onSelect }: CityListProps) {
   if (cities.length === 0) return null;
 
   return (
     <section>
-      <h2>Select a city</h2>
+      <h2 className={styles.title}>Select a city</h2>
 
-      <ul>
+      <ul className={styles.list}>
         {cities.map((city) => (
           <li key={city.id}>
             <button type="button" onClick={() => onSelect(city)}>

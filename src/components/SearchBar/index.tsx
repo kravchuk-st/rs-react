@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react';
 import type { Units } from '../../types';
+import styles from './style.module.scss';
 
 interface SearchBarProps {
   onSearch: (city: string, units: Units) => void;
@@ -22,7 +23,7 @@ export function SearchBar({ onSearch }: SearchBarProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <label htmlFor="city">City</label>
       <input
         id="city"
