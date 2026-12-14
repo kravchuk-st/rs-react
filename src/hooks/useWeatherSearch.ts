@@ -39,7 +39,13 @@ function useCitySearch(searchRequest: SearchRequest | null) {
     return () => controller.abort();
   }, [searchRequest]);
 
-  return { cities, searchStatus: status, searchError: error };
+  function clearCities() {
+    setCities([]);
+    setStatus('idle');
+    setError('');
+  }
+
+  return { cities, searchStatus: status, searchError: error, clearCities };
 }
 
 function useCityWeather(selectedCity: GeocodingResult | null) {
@@ -107,12 +113,17 @@ export function useWeatherSearch() {
     cityWeather.clearWeather();
   }
 
+  function handleSelectCity(city: GeocodingResult) {
+    setSelectedCity(city);
+    citySearch.clearCities();
+  }
+
   return {
     ...citySearch,
     ...cityWeather,
     selectedCity,
     units,
     handleSearch,
-    selectCity: setSelectedCity,
+    selectCity: handleSelectCity,
   };
 }
