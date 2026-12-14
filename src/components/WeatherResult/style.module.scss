@@ -1,0 +1,11 @@
+.btn {
+  margin-top: 15px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+
+  &:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+}

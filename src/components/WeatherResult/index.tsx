@@ -8,6 +8,7 @@ import type {
 } from '../../types';
 import { createSavedLocation } from '../../utils/savedLocation';
 import { WeatherCard } from '../WeatherCard';
+import styles from './style.module.scss';
 
 interface WeatherResultProps {
   city: GeocodingResult;
@@ -24,6 +25,7 @@ export function WeatherResult({ city, weather, units, locations, dispatch }: Wea
     <>
       <WeatherCard city={`${city.name}, ${city.country}`} weather={weather} units={units} />
       <button
+        className={styles.btn}
         type="button"
         disabled={isSaved}
         onClick={() =>

@@ -18,8 +18,19 @@ button,
 input,
 select {
   font: inherit;
+  padding: 4px 8px;
+  border-radius: 4px;
+  outline: none;
+  border: 1px solid #333;
 }
 
 button {
   cursor: pointer;
+}
+
+main {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 15px 0;
 }

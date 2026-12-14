@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import styles from './style.module.scss';
 
-// Demo control for the Error Boundary: throws during render on click.
 export function ErrorTrigger() {
   const [shouldThrow, setShouldThrow] = useState(false);
 
@@ -9,7 +9,7 @@ export function ErrorTrigger() {
   }
 
   return (
-    <button type="button" onClick={() => setShouldThrow(true)}>
+    <button className={styles.btn} type="button" onClick={() => setShouldThrow(true)}>
       Trigger test error
     </button>
   );

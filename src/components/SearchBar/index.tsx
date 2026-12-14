@@ -39,7 +39,9 @@ export function SearchBar({ onSearch }: SearchBarProps) {
         <option value="imperial">Imperial (°F)</option>
       </select>
 
-      <button type="submit">Search</button>
+      <button className={styles.btn} type="submit">
+        Search
+      </button>
     </form>
   );
 }
