@@ -40,6 +40,7 @@
 ### 7. Deployment
 
 - SPA fallback to `index.html` is configured for Netlify (`public/_redirects`) and Vercel (`vercel.json`), so direct visits to nested URLs and page reloads do not return 404.
+- **Live URL:** https://rs-react-roan.vercel.app
 
 ## AI usage
 
