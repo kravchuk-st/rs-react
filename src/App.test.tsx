@@ -1,11 +1,26 @@
 import { render, screen } from '@testing-library/react';
+import { createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import { App } from './App';
+import { ErrorPage } from './pages/ErrorPage';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
+function Boom(): never {
+  throw new Error('Kaboom');
+}
+
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('boots the browser router from the current location', async () => {
+    window.history.pushState({}, '', '/about');
     render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'About' })).toBeInTheDocument();
+  });
+
+  it('renders the error page when a route throws', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const router = createMemoryRouter([
+      { path: '/', element: <Boom />, errorElement: <ErrorPage /> },
+    ]);
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('Kaboom');
   });
 });
