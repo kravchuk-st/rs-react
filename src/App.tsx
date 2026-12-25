@@ -7,6 +7,7 @@
  * record each decision in CHANGELOG.md.
  */
 import { ProductList } from './components/ProductList';
+import { Cart } from './components/Cart';
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
         assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
+      <Cart />
       <ProductList />
     </main>
   );

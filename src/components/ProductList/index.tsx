@@ -1,6 +1,6 @@
-import { addItem } from '../store/cartSlice';
-import { useAppDispatch, useAppSelector } from '../hooks/redux';
-import type { Product } from '../types';
+import { addItem } from '../../store/cartSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
+import type { Product } from '../../types';
 import styles from './ProductList.module.scss';
 
 export function ProductList() {
