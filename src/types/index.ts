@@ -14,4 +14,6 @@ type RootState = ReturnType<typeof store.getState>;
 
 type AppDispatch = typeof store.dispatch;
 
-export type { Product, CartItem, CartState, RootState, AppDispatch };
+type ProductsState = { items: Product[] };
+
+export type { Product, CartItem, CartState, RootState, AppDispatch, ProductsState };
