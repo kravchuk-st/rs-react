@@ -2,13 +2,9 @@ import { NavLink, Route, Routes } from 'react-router';
 import { Cart } from './components/Cart';
 import { ProductList } from './components/ProductList';
 import { ThemeToggle } from './components/ThemeToggle';
-import { useAppSelector } from './hooks/redux';
+import { CartLink } from './components/CartLink';
 
 export function App() {
-  const count = useAppSelector((state) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
-  );
-
   return (
     <div className="wrapper">
       <div className="header">
@@ -19,9 +15,7 @@ export function App() {
         <NavLink className="nav__link" to="/">
           Products
         </NavLink>
-        <NavLink className="nav__link" to="/cart">
-          Cart ({count})
-        </NavLink>
+        <CartLink />
       </nav>
       <Routes>
         <Route path="/" element={<ProductList />} />
