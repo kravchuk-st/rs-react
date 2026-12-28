@@ -11,12 +11,15 @@ const addMonitor = (page: Page) =>
     .getByRole('button', { name: 'Add to Cart' })
     .click();
 
+const openCart = (page: Page) => page.getByRole('link', { name: /^Cart/u }).click();
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
 test('adds a product to the cart', async ({ page }) => {
   await addMonitor(page);
+  await openCart(page);
 
   await expect(cart(page).getByRole('heading', { name: 'Monitor' })).toBeVisible();
   await expect(cart(page).getByText('Total Price: $180.00')).toBeVisible();
@@ -24,6 +27,7 @@ test('adds a product to the cart', async ({ page }) => {
 
 test('changes the quantity', async ({ page }) => {
   await addMonitor(page);
+  await openCart(page);
 
   await page.getByRole('button', { name: 'Increase Monitor quantity' }).click();
   await expect(cart(page).getByText('Total Price: $360.00')).toBeVisible();
@@ -32,8 +36,11 @@ test('changes the quantity', async ({ page }) => {
   await expect(cart(page).getByText('Total Price: $180.00')).toBeVisible();
 });
 
-test('keeps the cart after reload', async ({ page }) => {
+test('keeps the cart across navigation and reload', async ({ page }) => {
   await addMonitor(page);
+  await openCart(page);
+  await page.getByRole('link', { name: 'Products' }).click();
+  await openCart(page);
   await page.reload();
 
   await expect(cart(page).getByText('Total Price: $180.00')).toBeVisible();

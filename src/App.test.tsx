@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router';
 import { App } from './App';
 import { ThemeProvider } from './context/ThemeProvider';
 import { store } from './store';
@@ -11,7 +12,9 @@ describe('App', () => {
     render(
       <Provider store={store}>
         <ThemeProvider>
-          <App />
+          <MemoryRouter>
+            <App />
+          </MemoryRouter>
         </ThemeProvider>
       </Provider>,
     );

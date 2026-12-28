@@ -2,12 +2,14 @@
   --bg: #fff;
   --text: #1a1a1a;
   --border: #ccc;
+  --link: #10b981;
 }
 
 :root[data-theme='dark'] {
   --bg: #1a1a1a;
   --text: #f0f0f0;
   --border: #444;
+  --link: #34d399;
 }
 
 *,
@@ -37,4 +39,20 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+}
+
+.nav {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 20px;
+
+  &__link {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+
+    &.active {
+      color: var(--link);
+    }
+  }
 }
