@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
 import { Provider } from 'react-redux';
+import { App } from './App';
+import { ThemeProvider } from './context/ThemeProvider';
 import { store } from './store';
 
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
@@ -9,7 +10,9 @@ describe('App', () => {
   it('renders the starting heading', () => {
     render(
       <Provider store={store}>
-        <App />
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
       </Provider>,
     );
     expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
