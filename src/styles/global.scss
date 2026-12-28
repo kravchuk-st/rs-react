@@ -4,6 +4,12 @@
   --border: #ccc;
 }
 
+:root[data-theme='dark'] {
+  --bg: #1a1a1a;
+  --text: #f0f0f0;
+  --border: #444;
+}
+
 *,
 *::before,
 *::after {
@@ -24,4 +30,11 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 15px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
