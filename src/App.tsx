@@ -1,20 +1,26 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { NavLink, Route, Routes } from 'react-router';
+import { Cart } from './components/Cart';
+import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
+import { CartLink } from './components/CartLink';
+
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="wrapper">
+      <div className="header">
+        <h1>Mini-shop</h1>
+        <ThemeToggle />
+      </div>
+      <nav className="nav">
+        <NavLink className="nav__link" to="/">
+          Products
+        </NavLink>
+        <CartLink />
+      </nav>
+      <Routes>
+        <Route path="/" element={<ProductList />} />
+        <Route path="/cart" element={<Cart />} />
+      </Routes>
+    </div>
   );
 }

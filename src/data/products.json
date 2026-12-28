@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "Keyboard", "price": 45 },
+  { "id": 2, "title": "Mouse", "price": 20 },
+  { "id": 3, "title": "Monitor", "price": 180 },
+  { "id": 4, "title": "Headphones", "price": 60 },
+  { "id": 5, "title": "Webcam", "price": 35 },
+  { "id": 6, "title": "Microphone", "price": 55 },
+  { "id": 7, "title": "Speakers", "price": 40 },
+  { "id": 8, "title": "Laptop Stand", "price": 30 },
+  { "id": 9, "title": "USB Hub", "price": 18 },
+  { "id": 10, "title": "External SSD", "price": 95 },
+  { "id": 11, "title": "Desk Lamp", "price": 25 },
+  { "id": 12, "title": "Mouse Pad", "price": 12 }
+]

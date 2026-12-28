@@ -13,8 +13,13 @@
  * ===================== /AI-COACH-RULES =====================
  */
 import { StrictMode } from 'react';
+import { BrowserRouter } from 'react-router';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { Provider } from 'react-redux';
+import { ThemeProvider } from './context/ThemeProvider.tsx';
+import { store } from './store';
+import './styles/global.scss';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -23,6 +28,12 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <Provider store={store}>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </Provider>
+    </BrowserRouter>
   </StrictMode>,
 );
